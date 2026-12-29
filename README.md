@@ -1,4 +1,4 @@
-# Site vitrine – Bureau d'études & construction
+# Site vitrine – TS-01 Sarl (Transformations et Services 01)
 
 Site statique **Next.js 15 (App Router) + TypeScript + Tailwind CSS v4**, exporté en HTML pur (`output: "export"`).
 
@@ -17,22 +17,23 @@ Le dossier `out/` peut être déposé sur n'importe quel hébergement (cPanel, N
 
 | URL | Contenu |
 | --- | --- |
-| `/` | Carrousel des projets phares, chiffres clés, domaines, réalisations filtrables, répartition sectorielle, blocs, partenaires |
+| `/` | Carrousel des métiers, chiffres clés, domaines, réalisations filtrables, mission, matériaux, clients |
 | `/projets/` | Toutes les réalisations, avec filtres (secteur, client, province, statut). Accepte `?secteur=education` |
 | `/projets/[slug]/` | Fiche projet : description, chiffres clés, galerie, fiche technique, taux d'exécution |
 | `/services/` | Services et méthode de travail |
 | `/vente-de-blocs/` | Catalogue des blocs et pavés, avec commande par WhatsApp |
-| `/a-propos/` | Présentation, mission, équipe, références |
+| `/a-propos/` | Présentation, vision, mission, valeurs, organisation, informations administratives |
 | `/contact/` | Coordonnées, formulaire (via `mailto`), carte |
 
 ## Modifier le contenu (sans toucher aux composants)
 
 Tout se trouve dans `src/data/` :
 
-- **`site.ts`** : nom, slogan, téléphone, e-mail, WhatsApp, adresse, réseaux sociaux, chiffres clés
-- **`projects.ts`** : les réalisations. Copiez un bloc pour en ajouter une ; `featured: true` l'affiche dans le carrousel
+- **`site.ts`** : nom, slogan, téléphones, e-mail, WhatsApp, adresses, identifiants administratifs, réseaux sociaux, chiffres clés
+- **`company.ts`** : carrousel d'accueil, vision, mission, valeurs, organisation, types de clients
+- **`projects.ts`** : les réalisations. Les fiches actuelles sont fictives (`example: true` affiche la mention « Exemple ») : remplacez-les par les vrais projets, sans ce champ
 - **`sectors.ts`** : les domaines d'intervention
-- **`services.ts`** : les services, les produits (blocs) et les partenaires
+- **`services.ts`** : les services et les produits (blocs, pavés, gravier)
 - **`images.ts`** : images d'illustration provisoires (Unsplash)
 
 ### Photos réelles

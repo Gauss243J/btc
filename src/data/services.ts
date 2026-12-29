@@ -1,108 +1,121 @@
-import type { BlockProduct, Partner, Service } from "@/lib/types";
+import type { BlockProduct, Service } from "@/lib/types";
 import { img } from "./images";
 
 export const services: Service[] = [
   {
-    title: "Études & conception",
+    title: "Construction de bâtiments",
     description:
-      "Plans architecturaux, études structurelles, géotechniques et topographiques, devis quantitatifs et estimatifs.",
-    icon: "compass",
-    points: ["Plans 2D / 3D", "Calcul béton armé", "Études de sol", "DQE & métrés"],
+      "Constructions neuves réalisées selon les besoins du client, les exigences techniques et les réalités du terrain.",
+    icon: "building",
+    points: [
+      "Maisons d'habitation",
+      "Bâtiments commerciaux et administratifs",
+      "Écoles, centres de santé, infrastructures sociales",
+      "Fondations et travaux d'élévation",
+      "Maçonnerie, bétonnage et ferraillage",
+      "Toitures et finitions",
+    ],
   },
   {
-    title: "Construction & réhabilitation",
+    title: "Rénovation & aménagement",
     description:
-      "Exécution de travaux de bâtiment et de génie civil, du terrassement aux finitions, en respectant délais et budget.",
-    icon: "hardhat",
-    points: ["Gros œuvre", "Second œuvre", "Électricité & plomberie", "Clés en main"],
-  },
-  {
-    title: "Contrôle & surveillance",
-    description:
-      "Maîtrise d'œuvre, surveillance de chantiers et contrôle qualité pour le compte de l'État, des ONG et des bailleurs.",
-    icon: "clipboard",
-    points: ["Missions de contrôle", "Rapports d'avancement", "Réception des travaux", "Suivi environnemental"],
+      "Remise en état et entretien des bâtiments et infrastructures existants, et mise en valeur de leurs abords.",
+    icon: "home",
+    points: [
+      "Rénovation et entretien de bâtiments",
+      "Réhabilitation d'écoles et de centres de santé",
+      "Réhabilitation d'infrastructures existantes",
+      "Aménagement de cours, jardins et espaces extérieurs",
+    ],
   },
   {
     title: "Travaux publics",
     description:
-      "Routes, ouvrages d'art, drainage et aménagements urbains en milieu urbain comme rural.",
+      "Réalisation et amélioration d'infrastructures publiques et communautaires solides et fonctionnelles.",
     icon: "road",
-    points: ["Routes en terre", "Dalots & ponceaux", "Caniveaux", "Pavage"],
+    points: [
+      "Terrassement",
+      "Caniveaux et ouvrages d'assainissement",
+      "Murs de soutènement",
+      "Ouvrages en béton",
+      "Cours, parkings et espaces publics",
+    ],
   },
   {
-    title: "Eau & assainissement (WASH)",
+    title: "Hydraulique",
     description:
-      "Latrines, forages, adductions d'eau et dispositifs d'hygiène pour écoles, centres de santé et communautés.",
+      "Conception, installation et maintenance d'ouvrages destinés à améliorer l'accès à l'eau.",
     icon: "water",
-    points: ["Latrines VIP", "Forages solaires", "Bornes-fontaines", "Lavage des mains"],
+    points: [
+      "Étude et installation de réseaux d'adduction d'eau",
+      "Conduites et accessoires hydrauliques",
+      "Captage et aménagement de sources",
+      "Réservoirs et systèmes de pompage",
+      "Bornes-fontaines et points d'eau",
+      "Réhabilitation et maintenance des ouvrages",
+    ],
   },
   {
-    title: "Fabrication & vente de blocs",
+    title: "Assainissement & drainage",
+    description: "Solutions pour une meilleure gestion des eaux usées et pluviales dans les communautés.",
+    icon: "compass",
+    points: [
+      "Drainage des eaux pluviales",
+      "Réseaux d'évacuation des eaux usées et pluviales",
+      "Ouvrages d'assainissement",
+    ],
+  },
+  {
+    title: "Production & vente de matériaux",
     description:
-      "Production de blocs ciment vibrés et de pavés autobloquants dans notre propre unité, avec livraison sur chantier.",
+      "Matériaux produits sur notre site de Goma, pour les particuliers, les entreprises et les organisations.",
     icon: "brick",
-    points: ["Blocs creux & pleins", "Pavés", "Hourdis", "Livraison"],
+    points: ["Blocs ciment", "Pavés", "Gravier"],
   },
 ];
 
+// ⚠️ Formats et dimensions à confirmer avec la production.
 export const blockProducts: BlockProduct[] = [
   {
     name: "Bloc creux 15 cm",
     dimensions: "40 × 20 × 15 cm",
     usage: "Murs intérieurs, cloisons, clôtures",
-    resistance: "≥ 4 MPa",
     image: img.briques,
   },
   {
     name: "Bloc creux 20 cm",
     dimensions: "40 × 20 × 20 cm",
     usage: "Murs porteurs et façades",
-    resistance: "≥ 5 MPa",
     image: img.briques,
   },
   {
     name: "Bloc plein 15 cm",
     dimensions: "40 × 20 × 15 cm",
     usage: "Fondations, soubassements",
-    resistance: "≥ 8 MPa",
     image: img.briques,
   },
   {
     name: "Hourdis 16 cm",
     dimensions: "50 × 20 × 16 cm",
     usage: "Planchers à poutrelles",
-    resistance: "Normalisé",
     image: img.briques,
   },
   {
     name: "Pavé autobloquant",
     dimensions: "20 × 10 × 8 cm",
     usage: "Cours, parkings, voiries",
-    resistance: "≥ 25 MPa",
     image: img.route,
   },
   {
     name: "Bordure de trottoir",
     dimensions: "100 × 25 × 12 cm",
     usage: "Voiries et aménagements",
-    resistance: "≥ 20 MPa",
     image: img.route,
   },
-];
-
-// ⚠️ Remplacez par les vrais partenaires (et ajoutez leurs logos si autorisé).
-export const partners: Partner[] = [
-  { name: "Ministère de l'EPST", type: "Gouvernement", initials: "EPST" },
-  { name: "Ministère de la Santé", type: "Gouvernement", initials: "MSP" },
-  { name: "Ministère des Infrastructures", type: "Gouvernement", initials: "ITP" },
-  { name: "Gouvernement provincial", type: "Gouvernement", initials: "GP" },
-  { name: "UNICEF", type: "ONG / Agence internationale", initials: "UNICEF" },
-  { name: "Banque mondiale", type: "ONG / Agence internationale", initials: "BM" },
-  { name: "Union européenne", type: "ONG / Agence internationale", initials: "UE" },
-  { name: "BAD", type: "ONG / Agence internationale", initials: "BAD" },
-  { name: "ONG WASH partenaire", type: "ONG / Agence internationale", initials: "WASH" },
-  { name: "ONG médicale", type: "ONG / Agence internationale", initials: "MED" },
-  { name: "Promoteurs immobiliers", type: "Privé", initials: "IMMO" },
-  { name: "Particuliers", type: "Privé", initials: "PRIV" },
+  {
+    name: "Gravier",
+    dimensions: "Selon besoin",
+    usage: "Béton et travaux de construction",
+    image: img.chantier,
+  },
 ];

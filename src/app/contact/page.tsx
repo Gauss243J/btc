@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
 import { img } from "@/data/images";
-import { site } from "@/data/site";
+import { site, telHref } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact & devis",
@@ -12,10 +12,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const items = [
-    { icon: "pin" as const, label: "Siège social", value: site.address },
-    { icon: "phone" as const, label: "Téléphone / WhatsApp", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    ...site.locations.map((l) => ({
+      icon: "pin" as const,
+      label: l.label,
+      value: l.landmark ? `${l.address} (réf. ${l.landmark})` : l.address,
+      href: undefined,
+    })),
+    ...site.phones.map((p) => ({ icon: "phone" as const, label: "Téléphone", value: p, href: telHref(p) })),
     { icon: "mail" as const, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
-    { icon: "clock" as const, label: "Horaires", value: site.hours },
+    { icon: "clock" as const, label: "Horaires", value: site.hours, href: undefined },
   ];
 
   return (
@@ -35,10 +40,10 @@ export default function ContactPage() {
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-brand-800 text-accent-400">
                   <Icon name={it.icon} className="h-5 w-5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{it.label}</div>
                   {it.href ? (
-                    <a href={it.href} className="mt-1 block font-semibold text-brand-950 hover:text-brand-700">
+                    <a href={it.href} className="mt-1 block break-words font-semibold text-brand-950 hover:text-brand-700">
                       {it.value}
                     </a>
                   ) : (

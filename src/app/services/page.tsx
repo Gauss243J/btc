@@ -7,7 +7,7 @@ import { services } from "@/data/services";
 export const metadata: Metadata = {
   title: "Nos services",
   description:
-    "Études techniques, construction, réhabilitation, contrôle de travaux, travaux publics, WASH et vente de blocs ciment.",
+    "Construction, rénovation, travaux publics, hydraulique, assainissement et production de matériaux à Goma.",
 };
 
 const steps = [

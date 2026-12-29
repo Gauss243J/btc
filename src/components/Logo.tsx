@@ -4,9 +4,14 @@ import { site } from "@/data/site";
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} – accueil`}>
-      <span className="grid h-11 w-11 place-items-center rounded-md bg-accent-400 font-display text-lg font-extrabold text-brand-950">
-        {site.name.slice(0, 2)}
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={site.logo}
+        alt=""
+        width={343}
+        height={206}
+        className={`h-14 w-auto shrink-0 ${light ? "rounded-md bg-white p-1" : ""}`}
+      />
       <span className="leading-tight">
         <span
           className={`block font-display text-xl font-extrabold tracking-tight ${

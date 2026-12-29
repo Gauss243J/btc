@@ -4,24 +4,15 @@ import { SafeImage } from "@/components/SafeImage";
 import { StatsCounter } from "@/components/StatsCounter";
 import { CtaBand, PageHeader, SectionHeading } from "@/components/ui";
 import { img } from "@/data/images";
-import { partners } from "@/data/services";
+import { clients, mission, organisation, values, vision } from "@/data/company";
 import { branchCities, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: `Présentation de ${site.name} : mission, vision, valeurs et équipe.`,
+  description: `Présentation de ${site.name} : mission, vision, valeurs et organisation.`,
 };
 
-// ⚠️ Remplacez par la vraie équipe.
-const team = [
-  { name: "Nom Prénom", role: "Directeur général – Ingénieur civil" },
-  { name: "Nom Prénom", role: "Directeur technique" },
-  { name: "Nom Prénom", role: "Architecte principal" },
-  { name: "Nom Prénom", role: "Responsable administratif & financier" },
-];
-
 export default function AboutPage() {
-  const groups = ["Gouvernement", "ONG / Agence internationale", "Privé"] as const;
   return (
     <>
       <PageHeader
@@ -37,18 +28,20 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Qui sommes-nous" title={site.fullName} />
             <div className="mt-6 space-y-4 leading-relaxed text-slate-600">
               <p>
-                Fondé en {site.founded}, {site.name} est un bureau d&apos;études et une entreprise de
-                construction dont le siège est à {site.city} (Nord-Kivu). Avec nos succursales de{" "}
-                {branchCities()}, nous intervenons dans toute la RDC pour la conception, la
-                construction et la réhabilitation d&apos;infrastructures.
+                Créée en {site.founded}, {site.name} est une entreprise congolaise qui intervient dans le
+                Bâtiment et les Travaux Publics (BTP), l&apos;hydraulique et la production de matériaux de
+                construction. Son siège est à {site.city}, dans la province du Nord-Kivu, avec des
+                succursales à {branchCities()}.
               </p>
               <p>
-                Nos clients : les ministères et gouvernements provinciaux, les agences des Nations unies,
-                les ONG nationales et internationales, les entreprises et les particuliers.
+                Nous accompagnons les particuliers, les entreprises privées, les organisations non
+                gouvernementales, les institutions publiques et les partenaires au développement dans
+                leurs projets de construction et d&apos;aménagement.
               </p>
               <p>
-                Notre équipe pluridisciplinaire d&apos;ingénieurs, d&apos;architectes, de techniciens et
-                d&apos;ouvriers qualifiés garantit la qualité de chaque ouvrage.
+                Notre équipe d&apos;ingénieurs, d&apos;architectes, de techniciens et de personnel
+                administratif s&apos;efforce de fournir des services de qualité, durables et adaptés aux
+                besoins de chaque client.
               </p>
             </div>
           </div>
@@ -57,18 +50,43 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-slate-50 py-20">
-        <div className="container-x grid gap-6 md:grid-cols-3">
-          {[
-            ["compass", "Mission", "Concevoir et réaliser des infrastructures durables qui améliorent les conditions de vie des populations."],
-            ["building", "Vision", "Devenir une référence nationale de la construction, reconnue pour sa qualité et son intégrité."],
-            ["shield", "Valeurs", "Intégrité, qualité, sécurité, respect des délais, engagement communautaire."],
-          ].map(([icon, title, text]) => (
-            <div key={title} className="rounded-lg border-t-4 border-accent-400 bg-white p-8 shadow-sm">
-              <Icon name={icon as "shield"} className="h-10 w-10 text-brand-700" />
-              <h2 className="mt-4 text-xl font-bold">{title}</h2>
-              <p className="mt-2 text-slate-600">{text}</p>
+        <div className="container-x grid gap-6 md:grid-cols-2">
+          <div className="rounded-lg border-t-4 border-accent-400 bg-white p-8 shadow-sm">
+            <Icon name="building" className="h-10 w-10 text-brand-700" />
+            <h2 className="mt-4 text-xl font-bold">Notre vision</h2>
+            <div className="mt-3 space-y-3 text-slate-600">
+              {vision.map((v) => (
+                <p key={v}>{v}</p>
+              ))}
             </div>
-          ))}
+          </div>
+          <div className="rounded-lg border-t-4 border-accent-400 bg-white p-8 shadow-sm">
+            <Icon name="compass" className="h-10 w-10 text-brand-700" />
+            <h2 className="mt-4 text-xl font-bold">Notre mission</h2>
+            <ul className="mt-3 space-y-2 text-slate-600">
+              {mission.map((m) => (
+                <li key={m} className="flex gap-2">
+                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={3} />
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container-x">
+          <SectionHeading center eyebrow="Nos valeurs" title="Ce qui guide notre travail" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <div key={v.title} className="rounded-lg border border-slate-200 p-6">
+                <Icon name={v.icon} className="h-8 w-8 text-accent-500" />
+                <h3 className="mt-4 font-bold">{v.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{v.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -80,15 +98,15 @@ export default function AboutPage() {
 
       <section className="py-20">
         <div className="container-x">
-          <SectionHeading center eyebrow="Notre équipe" title="La direction" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((m, i) => (
-              <div key={i} className="rounded-lg border border-slate-200 p-6 text-center">
-                <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-brand-50 text-brand-700">
-                  <Icon name="users" className="h-10 w-10" />
-                </div>
-                <h3 className="mt-4 font-bold">{m.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{m.role}</p>
+          <SectionHeading center eyebrow="Organisation" title="Une structure claire" />
+          <p className="mt-4 text-center text-slate-600">
+            {site.manager.role} : <strong className="text-brand-950">{site.manager.name}</strong>
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {organisation.map((o) => (
+              <div key={o.title} className="rounded-lg border border-slate-200 p-6">
+                <h3 className="font-bold">{o.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{o.text}</p>
               </div>
             ))}
           </div>
@@ -96,24 +114,28 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-slate-50 py-20">
-        <div className="container-x">
-          <SectionHeading center eyebrow="Références" title="Ils nous ont fait confiance" />
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {groups.map((g) => (
-              <div key={g} className="rounded-lg bg-white p-6">
-                <h3 className="border-b border-slate-100 pb-3 font-bold text-brand-800">{g}</h3>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {partners
-                    .filter((p) => p.type === g)
-                    .map((p) => (
-                      <li key={p.name} className="flex items-center gap-2">
-                        <Icon name="check" className="h-4 w-4 text-emerald-500" strokeWidth={3} />
-                        {p.name}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
+        <div className="container-x grid gap-8 lg:grid-cols-2">
+          <div className="rounded-lg bg-white p-8 shadow-sm">
+            <h2 className="text-xl font-bold">Nos clients</h2>
+            <ul className="mt-4 space-y-3">
+              {clients.map((c) => (
+                <li key={c.label} className="flex items-center gap-3">
+                  <Icon name={c.icon} className="h-5 w-5 text-brand-700" />
+                  {c.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-lg bg-white p-8 shadow-sm">
+            <h2 className="text-xl font-bold">Informations administratives</h2>
+            <dl className="mt-4 divide-y divide-slate-100 text-sm">
+              {site.legal.map((l) => (
+                <div key={l.label} className="flex justify-between gap-4 py-3">
+                  <dt className="text-slate-500">{l.label}</dt>
+                  <dd className="text-right font-semibold text-slate-800">{l.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>

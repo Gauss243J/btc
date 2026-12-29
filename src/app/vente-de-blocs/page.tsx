@@ -10,15 +10,15 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Vente de blocs ciment",
   description:
-    "Blocs creux, blocs pleins, hourdis, pavés autobloquants et bordures : fabrication locale et livraison sur chantier.",
+    "Blocs ciment, pavés et gravier : production locale à Goma pour particuliers, entreprises et organisations.",
 };
 
 export default function BlocsPage() {
   return (
     <>
       <PageHeader
-        title="Vente de blocs ciment & pavés"
-        intro="Fabrication locale, dosage contrôlé, séchage maîtrisé. Livraison sur chantier possible."
+        title="Blocs ciment, pavés & gravier"
+        intro="Production locale à Goma, au service des particuliers, des entreprises et des organisations."
         image={img.briques}
         crumbs={[{ label: "Vente de blocs" }]}
       />
@@ -40,10 +40,6 @@ export default function BlocsPage() {
                     <div className="flex justify-between gap-4">
                       <dt className="text-slate-500">Dimensions</dt>
                       <dd className="font-semibold">{b.dimensions}</dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-slate-500">Résistance</dt>
-                      <dd className="font-semibold">{b.resistance}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-slate-500">Usage</dt>
@@ -68,9 +64,9 @@ export default function BlocsPage() {
       <section className="bg-slate-50 py-16">
         <div className="container-x grid gap-6 md:grid-cols-3">
           {[
-            ["shield", "Qualité contrôlée", "Dosage précis et essais de résistance réguliers."],
-            ["road", "Livraison sur chantier", "Camions disponibles à Goma et environs."],
-            ["users", "Grandes quantités", "Tarifs dégressifs pour entreprises et projets."],
+            ["shield", "Qualité contrôlée", "Des produits fiables, conformes aux exigences des projets."],
+            ["road", "Logistique", "Gestion des stocks et transport des matériaux pour les chantiers."],
+            ["users", "Grandes quantités", "Contactez-nous pour les commandes d'entreprises et de projets."],
           ].map(([icon, title, text]) => (
             <div key={title} className="flex gap-4 rounded-lg bg-white p-6">
               <Icon name={icon as "shield"} className="h-8 w-8 shrink-0 text-accent-500" />

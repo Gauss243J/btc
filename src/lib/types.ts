@@ -38,7 +38,8 @@ export interface Project {
   keyFigures?: { label: string; value: string }[];
   cover: string;
   gallery?: string[];
-  featured?: boolean;
+  /** Projet fictif : affiche la mention « Exemple ». À retirer pour un vrai projet. */
+  example?: boolean;
 }
 
 export interface Service {
@@ -52,14 +53,7 @@ export interface BlockProduct {
   name: string;
   dimensions: string;
   usage: string;
-  resistance: string;
   image: string;
-}
-
-export interface Partner {
-  name: string;
-  type: ClientType;
-  initials: string;
 }
 
 export type IconName =

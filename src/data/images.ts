@@ -13,9 +13,9 @@ export const img = {
   hopital: u("photo-1519494026892-80bbd2d6fd0d"),
   maison: u("photo-1564013799919-ab600027ffc6"),
   maison2: u("photo-1600585154340-be6161a56a0c"),
-  ingenieur: u("photo-1581094794329-c8112a89af12"),
+  ingenieur: u("photo-1621905251189-08b45d6a269e"),
   ouvriers: u("photo-1621905251189-08b45d6a269e"),
-  route: u("photo-1545558014-8692077e9b5c"),
+  route: u("photo-1541888946425-d81bb19240f5"),
   briques: u("photo-1508450859948-4e04fabaa4ea"),
   eau: u("photo-1621905251189-08b45d6a269e"),
 };

@@ -1,11 +1,13 @@
 import type { Project } from "@/lib/types";
 import { img } from "./images";
 
-// ⚠️ Exemples de réalisations : remplacez-les par les vrais projets de l'entreprise.
+// ⚠️ Projets FICTIFS : remplacez-les par les vrais projets de l'entreprise.
+// `example: true` affiche la mention « Exemple » sur le site ; ne la mettez pas sur un vrai projet.
 // Pour ajouter un projet, copiez un bloc { ... } et changez le "slug" (unique, sans espaces).
 export const projects: Project[] = [
   {
     slug: "ecole-primaire-kikwit",
+    example: true,
     title: "Construction d'une école primaire de 6 salles de classe à Kikwit",
     sector: "education",
     client: "Ministère de l'EPST",
@@ -32,10 +34,10 @@ export const projects: Project[] = [
     ],
     cover: img.ecole,
     gallery: [img.chantier, img.ouvriers, img.plans],
-    featured: true,
   },
   {
     slug: "hopital-general-reference-mbandaka",
+    example: true,
     title: "Réhabilitation et extension de l'Hôpital Général de Référence",
     sector: "sante",
     client: "Ministère de la Santé publique",
@@ -62,10 +64,10 @@ export const projects: Project[] = [
     ],
     cover: img.hopital,
     gallery: [img.grue, img.ingenieur],
-    featured: true,
   },
   {
     slug: "latrines-ecoles-kasai",
+    example: true,
     title: "Construction de 40 blocs de latrines dans les écoles du Kasaï",
     sector: "eau-assainissement",
     client: "ONG partenaire WASH",
@@ -92,10 +94,10 @@ export const projects: Project[] = [
     ],
     cover: img.eau,
     gallery: [img.chantier, img.ouvriers],
-    featured: true,
   },
   {
     slug: "immeuble-bureaux-gombe",
+    example: true,
     title: "Immeuble de bureaux R+5 à la Gombe",
     sector: "batiment",
     client: "Société immobilière privée",
@@ -120,10 +122,10 @@ export const projects: Project[] = [
     ],
     cover: img.immeuble,
     gallery: [img.grue, img.plans],
-    featured: true,
   },
   {
     slug: "cite-logements-sociaux-lubumbashi",
+    example: true,
     title: "Cité de 24 logements sociaux",
     sector: "habitat",
     client: "Gouvernement provincial",
@@ -150,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: "maison-individuelle-ngaliema",
+    example: true,
     title: "Villa individuelle clés en main",
     sector: "habitat",
     client: "Particulier",
@@ -169,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     slug: "route-desserte-agricole-kwango",
+    example: true,
     title: "Réhabilitation de 35 km de routes de desserte agricole",
     sector: "travaux-publics",
     client: "Cellule Infrastructures",
@@ -195,6 +199,7 @@ export const projects: Project[] = [
   },
   {
     slug: "centre-sante-goma",
+    example: true,
     title: "Construction d'un centre de santé intégré",
     sector: "sante",
     client: "ONG médicale internationale",
@@ -216,6 +221,7 @@ export const projects: Project[] = [
   },
   {
     slug: "forages-adduction-kongo-central",
+    example: true,
     title: "Forages et mini-adduction d'eau potable",
     sector: "eau-assainissement",
     client: "ONG partenaire",

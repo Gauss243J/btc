@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navigation, site } from "@/data/site";
+import { navigation, site, telHref } from "@/data/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -29,9 +29,11 @@ export function Header() {
       <div className="hidden bg-brand-950 text-xs text-brand-100 md:block">
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-white">
-              <Icon name="phone" className="h-3.5 w-3.5" /> {site.phone}
-            </a>
+            {site.phones.map((p) => (
+              <a key={p} href={telHref(p)} className="flex items-center gap-2 hover:text-white">
+                <Icon name="phone" className="h-3.5 w-3.5" /> {p}
+              </a>
+            ))}
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
               <Icon name="mail" className="h-3.5 w-3.5" /> {site.email}
             </a>
@@ -40,15 +42,11 @@ export function Header() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a href={site.socials.facebook} aria-label="Facebook" className="hover:text-white">
-              <Icon name="facebook" className="h-4 w-4" />
-            </a>
-            <a href={site.socials.linkedin} aria-label="LinkedIn" className="hover:text-white">
-              <Icon name="linkedin" className="h-4 w-4" />
-            </a>
-            <a href={site.socials.youtube} aria-label="YouTube" className="hover:text-white">
-              <Icon name="youtube" className="h-4 w-4" />
-            </a>
+            {site.socials.map((s) => (
+              <a key={s.name} href={s.href} aria-label={s.name} className="hover:text-white">
+                <Icon name={s.name} className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
       </div>

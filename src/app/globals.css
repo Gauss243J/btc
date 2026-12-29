@@ -32,11 +32,14 @@ body {
   @apply bg-white text-slate-700 antialiased;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  @apply font-display text-brand-950;
+/* Dans la couche "base" pour que text-white reste prioritaire sur fond sombre */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-brand-950;
+  }
 }
 
 @utility container-x {

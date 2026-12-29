@@ -33,6 +33,14 @@ export function StatusBadge({ status }: { status: Project["status"] }) {
   );
 }
 
+export function ExampleBadge() {
+  return (
+    <span className="rounded bg-red-700 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+      Exemple
+    </span>
+  );
+}
+
 export function ProjectCard({ project }: { project: Project }) {
   const sector = sectorById(project.sector);
   return (
@@ -49,6 +57,11 @@ export function ProjectCard({ project }: { project: Project }) {
             {sector.label}
           </span>
         </div>
+        {project.example && (
+          <div className="absolute bottom-3 left-3">
+            <ExampleBadge />
+          </div>
+        )}
         <div className="absolute right-3 top-3">
           <StatusBadge status={project.status} />
         </div>

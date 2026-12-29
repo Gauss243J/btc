@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { ProgressBar, ProjectCard, StatusBadge } from "@/components/ProjectCard";
+import { ExampleBadge, ProgressBar, ProjectCard, StatusBadge } from "@/components/ProjectCard";
 import { SafeImage } from "@/components/SafeImage";
 import { CtaBand, PageHeader } from "@/components/ui";
 import { getProject, projects } from "@/data/projects";
 import { sectorById } from "@/data/sectors";
+import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,7 +60,14 @@ export default async function ProjectPage({ params }: Props) {
                 <Icon name={sector.icon} className="h-4 w-4" /> {sector.label}
               </span>
               <StatusBadge status={project.status} />
+              {project.example && <ExampleBadge />}
             </div>
+            {project.example && (
+              <p className="mt-4 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                Fiche fictive, présentée à titre d&apos;exemple : elle ne correspond pas à une
+                réalisation de {site.name}.
+              </p>
+            )}
 
             <p className="mt-6 text-xl leading-relaxed text-slate-700">{project.summary}</p>
             <div className="mt-6 space-y-4 leading-relaxed text-slate-600">

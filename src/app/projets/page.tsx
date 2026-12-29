@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Nos réalisations",
   description:
-    "Écoles, hôpitaux, latrines, routes, immeubles et logements : découvrez les projets réalisés par notre bureau d'études.",
+    "Bâtiments, travaux publics, hydraulique et assainissement : découvrez les chantiers de TS-01 Sarl.",
 };
 
 export default function ProjetsPage() {

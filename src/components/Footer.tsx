@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { branchCities, navigation, site } from "@/data/site";
+import { branchCities, navigation, site, telHref } from "@/data/site";
 import { sectors } from "@/data/sectors";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -13,20 +13,14 @@ export function Footer() {
           <Logo light />
           <p className="text-sm leading-relaxed text-brand-200">{site.description}</p>
           <div className="flex gap-3">
-            {(
-              [
-                ["facebook", site.socials.facebook],
-                ["linkedin", site.socials.linkedin],
-                ["youtube", site.socials.youtube],
-              ] as const
-            ).map(([name, href]) => (
+            {site.socials.map((s) => (
               <a
-                key={name}
-                href={href}
-                aria-label={name}
+                key={s.name}
+                href={s.href}
+                aria-label={s.name}
                 className="grid h-9 w-9 place-items-center rounded-md bg-white/10 hover:bg-accent-400 hover:text-brand-950"
               >
-                <Icon name={name} className="h-4 w-4" />
+                <Icon name={s.name} className="h-4 w-4" />
               </a>
             ))}
           </div>
@@ -72,13 +66,17 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Icon name="phone" className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-accent-400">
-                {site.phone}
-              </a>
+              <span className="space-y-1">
+                {site.phones.map((p) => (
+                  <a key={p} href={telHref(p)} className="block hover:text-accent-400">
+                    {p}
+                  </a>
+                ))}
+              </span>
             </li>
             <li className="flex gap-3">
               <Icon name="mail" className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-              <a href={`mailto:${site.email}`} className="hover:text-accent-400">
+              <a href={`mailto:${site.email}`} className="break-all hover:text-accent-400">
                 {site.email}
               </a>
             </li>
@@ -96,7 +94,7 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name} – {site.fullName}. Tous droits réservés.
           </p>
           <p>
-            {site.rccm} · {site.idNat}
+            {site.legal.slice(0, 3).map((l) => `${l.label} : ${l.value}`).join(" · ")}
           </p>
         </div>
       </div>
